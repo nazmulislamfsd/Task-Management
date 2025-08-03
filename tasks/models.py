@@ -1,14 +1,7 @@
 from django.db import models
+from django.conf import settings
 
 # Create your models here.
-
-class Employee(models.Model):
-    name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
-    # tasks
-
-    def __str__(self):
-        return self.name
 
 class Task(models.Model):
     STATUS_CHOICES = [
@@ -16,7 +9,7 @@ class Task(models.Model):
         ('IN PROGRESS','In Progress'),
         ('COMPLETED','Completed')
     ]
-    assigned_to = models.ManyToManyField(Employee,related_name='tasks')
+    assigned_to = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='tasks')
     project = models.ForeignKey("Project", on_delete = models.CASCADE, default=1, related_name='allTask')
     title = models.CharField(max_length=200)
     description = models.TextField()
@@ -48,9 +41,10 @@ class Task_detail(models.Model):
         (LOW,'Low')
     )
     task = models.OneToOneField(Task, on_delete=models.CASCADE, related_name='details')
-    # assigned_to = models.CharField(max_length=200)
     priority = models.CharField(max_length=1, choices=PRIORITY_CHOICE, default=LOW)
     notes = models.TextField(blank=True, null=True)
+    asset = models.ImageField(upload_to='taskAsset', blank=True, null=True, default='taskAsset/default.jpg')
+
 
     def __str__(self):
         return f"Details for Task {self.task.title}"

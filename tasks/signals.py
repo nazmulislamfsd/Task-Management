@@ -21,11 +21,11 @@ def notify_employee_task_creation(sender, instance, action, **kwargs):
         )
 
 
-@receiver(post_delete, sender=Task)
-def delete_associate_detail(sender, instance, **kwargs):
-    if instance.details:
-        print(instance)
-        print(instance.details)
+# @receiver(post_delete, sender=Task)
+# def delete_associate_detail(sender, instance, **kwargs):
+#     if instance.details:
+#         print(instance)
+#         print(instance.details)
 
 
 # pre save 
@@ -39,6 +39,10 @@ def delete_associate_detail(sender, instance, **kwargs):
 
 # post save 
 # @receiver(post_save, sender=Task)
-# def notify_task_created(sender, instance, created, **kwargs):
+# def notify_task_creation(sender, instance, created, **kwargs):
+#     print('sender: ', sender)
+#     print('instance: ', instance)
+#     print('created: ', created)
+#     print('kwargs: ', kwargs)
 #     if created:
 #         print("Hello!!!!!!!")

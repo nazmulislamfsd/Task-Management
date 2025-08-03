@@ -1,5 +1,5 @@
 from django import forms
-from tasks.models import Task, Task_detail
+from tasks.models import Task, Task_detail, Project
 
 # django Form
 
@@ -20,12 +20,32 @@ class TaskForm(forms.Form):
 
 class StyledFormMixin:
     '''Mixing to apply style to form field'''
+    
+    '''Using Mixing Widget'''
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.apply_style_widgets()
 
-    default_classes = "border-2 border-blue-900 rounded-md p-2 w-full"
+    default_classes = "border-2 border-blue-900 rounded-md p-2 w-full focus:outline-none"
 
     def apply_style_widgets(self):
         for field_name, field in self.fields.items():
             if isinstance(field.widget, forms.TextInput):
+                field.widget.attrs.update({
+                    'class': self.default_classes,
+                    'placeholder': f"Enter {field.label.lower()}"
+                })
+            elif isinstance(field.widget, forms.EmailInput):
+                field.widget.attrs.update({
+                    'class': self.default_classes,
+                    'placeholder': f"Enter {field.label.lower()}"
+                })
+            elif isinstance(field.widget, forms.ModelChoiceField):
+                field.widget.attrs.update({
+                    'class': self.default_classes,
+                    'placeholder': f"Enter {field.label.lower()}"
+                })
+            elif isinstance(field.widget, forms.PasswordInput):
                 field.widget.attrs.update({
                     'class': self.default_classes,
                     'placeholder': f"Enter {field.label.lower()}"
@@ -47,7 +67,8 @@ class StyledFormMixin:
 
 
 
-# django Model Form
+'''django Model Form'''
+
 class TaskModelForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Task
@@ -59,34 +80,14 @@ class TaskModelForm(StyledFormMixin, forms.ModelForm):
         }
 
 
-        '''Menual widget'''
-        # widgets = {
-        #     'title': forms.TextInput(attrs={
-        #         'class': "border-2 border-gray-300 rounded-md p-2 w-full h-96", 'placeholder': "Task Title"
-        #     }),
-        #     'description': forms.Textarea(attrs={
-        #         'class': "border-2 border-gray-300 rounded-md w-full h-32", 'placeholder': "Task Description"
-        #     }),
-        #     'due_date':forms.SelectDateWidget(attrs={
-        #         'class': "border-2 border-gray-300 rounded-md"
-        #     }),
-        #     'assigned_to':forms.CheckboxSelectMultiple(attrs={
-        #         'class': "space-y-2"
-        #     })
-        # }
-
-    '''Using Mixing Widget'''
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.apply_style_widgets()
-        
-
-class Task_detailModelform(StyledFormMixin,forms.ModelForm):
+class TaskDetailsModelform(StyledFormMixin,forms.ModelForm):
     class Meta:
         model = Task_detail
-        fields = ['priority', 'notes']
+        fields = ['priority', 'notes', 'asset']
 
-    '''Using Mixing Widget'''
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.apply_style_widgets()
+
+
+class ProjectModelForm(StyledFormMixin, forms.ModelForm):
+    class Meta:
+        model = Project
+        fields = '__all__'

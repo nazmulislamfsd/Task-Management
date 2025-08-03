@@ -4,6 +4,9 @@ from django.contrib.auth.models import User, Group
 from django.contrib.auth.tokens import default_token_generator
 from django.conf import settings
 from django.core.mail import send_mail
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
 @receiver(post_save, sender=User)
@@ -27,6 +30,15 @@ def send_activation_email(sender, instance, created, **kwargs):
 def assign_role(sender, instance, created, **kwargs):
 
     if created:
-        user_group, create = Group.objects.get_or_create(name='User')
+        user_group, create = Group.objects.get_or_create(name='User') #get_or_create method return kore: tuple[Group,bool]
         instance.groups.add(user_group)
         instance.save()
+
+
+"""
+@receiver(post_save, sender=User)
+def create_or_update_user_profile(sender, instance, created, **kwargs):
+    if created:
+        UserProfile.objects.create(user=instance)
+
+"""

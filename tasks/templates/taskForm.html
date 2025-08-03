@@ -5,9 +5,9 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Task Form</title>
-
         <link rel="stylesheet" href="{% static "css/output.css" %}">
 	</head>
+
 	<body>
         <div class="w-1/2 mx-auto mt-9">
             <div>
@@ -19,11 +19,11 @@
             </div>
         
             <div>
-                <form method="POST">
-                    {% csrf_token %} 
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
                     {{task_form.as_p}}
-                    {{task_detail_form.as_p}}
-                    <button type="submit" class="bg-red-500 p-2 text-white rounded-md border text-md font-serif">Submit</button>
+                    {{task_details_form.as_p}}
+                    <button type="submit" class="mt-3 bg-red-500 px-3 py-2 text-white rounded-md border text-md font-serif">Submit</button>
                 </form>
             </div>
         </div>

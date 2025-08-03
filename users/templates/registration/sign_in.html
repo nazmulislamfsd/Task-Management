@@ -1,19 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In</title>
-</head>
-<body>
-    <h1>Welcome To LogIn</h1>
-    {% for message in messages %}
-		<p>{{message}}</p>
-	{% endfor %}
-    <form action="{% url 'sign-in' %}" method="POST">
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">Sign In</button>
-    </form>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+    <div class="my-8 w-1/2 mx-auto py-10">
+
+        <h1 class="text-2xl text-center font-medium mb-5">Welcome To Log-In</h1>
+        {% for message in messages %}
+			<p>{{message}}</p>
+		{% endfor %}
+        <form method="POST" class="flex flex-col gap-3">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button class="bg-blue-500 px-2 py-1 text-white font-medium rounded" type="submit">Sign In</button>
+        </form>
+        <p><a class="mt-2" href="{% url 'password-reset' %}">Forgot Password?</a></p>
+
+    </div>
+{% endblock content %}

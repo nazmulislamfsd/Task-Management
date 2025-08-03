@@ -9,14 +9,9 @@
     <h1>This is View Task Template</h1>
     <div>
         {% for task in tasks %}
-            {% if not task.details.priority == "L" %}
-                <h3>{{task}}</h3>
-                <h3>{{task.details.priority}}</h3>
-
-                <p>------------------------------------------</p>
-            {% endif %}
-            
-            
+            <p>{{task}}</p>
+            <p>{{task.details.priority}}</p>
+            {% comment %} <p>{{task.details.priority}}</p> {% endcomment %}
         {% endfor %}
     </div>
 </body>
